@@ -85,6 +85,19 @@ const VP = await import('../lib/vista-previa.js');
 beforeEach(() => { reiniciar(); olvidarCache(); olvidarCopia(); });
 
 /* ---------- Archivos y fotos ---------- */
+test('ahorro.json (app Ahorro) se crea, se lee y se escribe con control de versión', async () => {
+  const n = await llamar(datos, { llave: 'llave-iphone', query: { archivo: 'ahorro.json' } });
+  assert.equal(n.status, 200);
+  assert.equal(n.cuerpo.contenido, null);
+  const c = await llamar(datos, { method: 'PUT', llave: 'llave-iphone', query: { archivo: 'ahorro.json' }, body: { contenido: { version: 1, movimientos: [] }, sha: null, mensaje: 'Ahorro · renovación' } });
+  assert.equal(c.status, 200);
+  const l = await llamar(datos, { llave: 'llave-iphone', query: { archivo: 'ahorro.json' } });
+  assert.deepEqual(l.cuerpo.contenido, { version: 1, movimientos: [] });
+  const v = await llamar(datos, { method: 'PUT', llave: 'llave-iphone', query: { archivo: 'ahorro.json' }, body: { contenido: { version: 1 }, sha: 'sha-viejo' } });
+  assert.equal(v.status, 409);
+  const w = await llamar(datos, { method: 'PUT', llave: 'llave-widget', query: { archivo: 'ahorro.json' }, body: { contenido: { version: 1 }, sha: l.cuerpo.sha } });
+  assert.equal(w.status, 403);
+});
 test('regalos.json se lee y escribe con control de versión', async () => {
   const l = await llamar(datos, { llave: 'llave-iphone', query: { archivo: 'regalos.json' } });
   assert.equal(l.status, 200);

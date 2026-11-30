@@ -22,7 +22,7 @@ llave, que se puede revocar sin tocar nada más. Los datos viven en el repositor
 | `/emparejar.html` | Página para canjear el código | — |
 
 La llave va en el encabezado `Authorization: Bearer <llave>`. Archivos permitidos: `cuentas`, `pagos`, `creditos`,
-`gastos-medicos`, `mesadas`, `ciclos`, `rutinas`, `maletas`, `cartelera`, `regalos`, `resumen` y `salud` (`.json`),
+`gastos-medicos`, `mesadas`, `ciclos`, `rutinas`, `maletas`, `cartelera`, `regalos`, `ahorro`, `resumen` y `salud` (`.json`),
 `movimientos/AAAA-MM.json` y las fotos de Regalos, `regalos/fotos/<id>.json` (`{ tipo, datos }` en base64, hasta 600 KB;
 se crean sin sha y no se cambian). `resumen.json` y `salud.json` solo se leen: los calculan las tareas de `datos`.
 
