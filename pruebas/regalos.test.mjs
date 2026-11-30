@@ -1,4 +1,4 @@
-// Pruebas de lo que usa Regalos: archivos y fotos en /api/datos, /api/vista-previa y /api/compartir.
+// Pruebas de lo que usaba Regalos 1.0 en /api/datos (regalos.json y fotos) y de /api/vista-previa, más Ahorro.
 // Con un GitHub y unas tiendas falsas en memoria. Correr con: node --test pruebas/*.test.mjs
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,11 +78,10 @@ function llamar(handler, { method = 'GET', llave, query = {}, body } = {}) {
 
 const { default: datos } = await import('../api/datos.js');
 const { default: vista } = await import('../api/vista-previa.js');
-const { default: compartir, olvidarCopia } = await import('../api/compartir.js');
 const { olvidarCache } = await import('../lib/llaves.js');
 const VP = await import('../lib/vista-previa.js');
 
-beforeEach(() => { reiniciar(); olvidarCache(); olvidarCopia(); });
+beforeEach(() => { reiniciar(); olvidarCache(); });
 
 /* ---------- Archivos y fotos ---------- */
 test('ahorro.json (app Ahorro) se crea, se lee y se escribe con control de versión', async () => {
@@ -219,31 +218,4 @@ test('Precios en pesos con distintos formatos', () => {
   assert.equal(VP.precioPesos(15990), 15990);
   assert.equal(VP.precioPesos(''), null);
   assert.equal(VP.precioPesos('gratis'), null);
-});
-
-/* ---------- Compartir ---------- */
-test('El enlace entrega solo las ideas de «Yo», sin notas', async () => {
-  const r = await llamar(compartir, { query: { t: TOKEN } });
-  assert.equal(r.status, 200);
-  assert.equal(r.cuerpo.nombre, 'Pablo');
-  assert.deepEqual(r.cuerpo.ideas.map((x) => x.id), ['r1']);
-  assert.equal(r.cuerpo.ideas[0].ocasion, 'Navidad');
-  assert.equal(r.cuerpo.ideas[0].foto, true);
-  assert.ok(!JSON.stringify(r.cuerpo).includes('secreto'));
-  assert.ok(!JSON.stringify(r.cuerpo).includes('Perfume'));
-});
-
-test('Las fotos del enlace son solo las de esas ideas', async () => {
-  const f = await llamar(compartir, { query: { t: TOKEN, foto: 'r1' } });
-  assert.deepEqual([f.status, f.cuerpo.datos], [200, 'AAAA']);
-  assert.equal((await llamar(compartir, { query: { t: TOKEN, foto: 'r3' } })).status, 404);   // de Flor
-  assert.equal((await llamar(compartir, { query: { t: TOKEN, foto: 'r2' } })).status, 404);   // ya recibido
-});
-
-test('Un enlace equivocado, cambiado o desactivado no muestra nada', async () => {
-  assert.equal((await llamar(compartir, { query: { t: 'otro-enlace-1234567890' } })).status, 404);
-  assert.equal((await llamar(compartir, { query: { t: 'x' } })).status, 404);
-  archivos['regalos.json'].compartir.activo = false;
-  olvidarCopia();
-  assert.equal((await llamar(compartir, { query: { t: TOKEN } })).status, 404);
 });

@@ -17,8 +17,11 @@ llave, que se puede revocar sin tocar nada más. Los datos viven en el repositor
 | `POST /api/emparejar` | Canjear un código de un solo uso por una llave | Ninguna (el código) |
 | `GET /api/lecturas?vista=biblioteca` | Goodreads para la pestaña Lecturas de Consulta: leyendo, quiero leer, leídos, perfil y desafíos (copia de 10 minutos; `&nuevo=1` lee de nuevo). También `vista=buscar&q=…` y `vista=libro&id=…`. Lee las páginas públicas con `lib/goodreads.js`, que viene de pablocarvallo/lecturas | Dispositivo |
 | `DELETE /api/datos?archivo=regalos/fotos/<id>.json` | Borrar una foto de Regalos (solo esas fotos se pueden borrar) | Dispositivo |
-| `GET /api/vista-previa?url=…` | Regalos: nombre, tienda, precio en pesos y foto (data URL) de un producto a partir de su link. Lee las etiquetas Open Graph y los datos de producto (JSON-LD); solo sitios públicos por http o https, revisando cada redirección. Si la tienda no deja leer la página responde 502 y la app pide la foto a mano | Dispositivo |
-| `GET /api/compartir?t=…` | Lista de deseos «Yo» de Regalos, de solo lectura, para `regalos/lista.html`: solo las ideas de «Yo» aún no recibidas, sin notas. Con `&foto=<id de la idea>`, su foto. El enlace (`t`) es la llave: se crea, cambia o desactiva en Regalos → Ajustes y vive en `compartir` de `regalos.json` | El enlace |
+| `GET /api/vista-previa?url=…` | Regalos: nombre, tienda, precio en pesos y foto (data URL) de un producto a partir de su link. Lee las etiquetas Open Graph y los datos de producto (JSON-LD); solo sitios públicos por http o https, revisando cada redirección. Si la tienda no deja leer la página responde 502 y la app pide la foto a mano | Dispositivo o link de Regalos |
+| `GET /api/regalos` | Regalos compartido (Pablo, Flor, Piti y Emi): lo que ve quien llama: `{ yo, admin, comun, mios, deseos }`. `comun` = cumpleaños y ocasiones (`regalos/comun.json`), `mios` = su archivo (`regalos/<persona>.json`) y `deseos` = las ideas que cada una de las otras anotó para sí misma, con `tomada` si otra persona ya decidió regalarla (sin decir quién). Lo que alguien anota para otra persona solo lo ve quien lo anotó. La primera vez arma los archivos desde `regalos.json` (versión 1.0) | Link de Regalos o dispositivo (= Pablo) |
+| `PUT /api/regalos?archivo=mios\|comun` | Guardar `{ contenido, sha, mensaje }` del archivo propio o del común; 409 si cambió entretanto | Link de Regalos o dispositivo |
+| `GET/PUT/DELETE /api/regalos?foto=<id>` | Fotos en `regalos/fotos/<persona>/<id>.json`: se ven las propias y las de las listas de deseos (`&autor=<persona>`); se crean una vez y solo las borra su dueño | Link de Regalos o dispositivo |
+| `GET /api/regalos?enlaces=1`, `POST /api/regalos?enlace=<persona>` | Links personales de Regalos: verlos o crear uno nuevo (el anterior deja de valer). La llave queda en `dispositivos.json` (tipo `regalos`, con su persona) y el link en `regalos/enlaces.json` | Dispositivo (Pablo) |
 | `/emparejar.html` | Página para canjear el código | — |
 
 La llave va en el encabezado `Authorization: Bearer <llave>`. Archivos permitidos: `cuentas`, `pagos`, `creditos`,
@@ -36,7 +39,8 @@ se crean sin sha y no se cambian). `resumen.json` y `salud.json` solo se leen: l
 ## Emparejar un dispositivo
 
 1. En `pablocarvallo/datos`: **Actions → Llaves → Run workflow**, con acción `crear`, un nombre y el tipo
-   (`dispositivo` para una app, `atajos` para la automatización de avisos, `widget` para un widget).
+   (`dispositivo` para una app, `atajos` para la automatización de avisos, `widget` para un widget). Los links
+   personales de Regalos (tipo `regalos`, solo sirven para Regalos) los crea Pablo desde Regalos → Ajustes.
 2. Abrir la ejecución: el código aparece en su resumen. Vale 15 minutos.
 3. Canjearlo en https://domesticas-api.vercel.app/emparejar.html y copiar la llave donde corresponda.
 4. Para quitar una llave: misma tarea, acción `revocar` con su id.
