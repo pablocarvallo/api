@@ -16,11 +16,15 @@ llave, que se puede revocar sin tocar nada más. Los datos viven en el repositor
 | `GET /api/resumen` | Saldos, últimos movimientos, sábanas y alertas | Dispositivo o widget |
 | `POST /api/emparejar` | Canjear un código de un solo uso por una llave | Ninguna (el código) |
 | `GET /api/lecturas?vista=biblioteca` | Goodreads para la pestaña Lecturas de Consulta: leyendo, quiero leer, leídos, perfil y desafíos (copia de 10 minutos; `&nuevo=1` lee de nuevo). También `vista=buscar&q=…` y `vista=libro&id=…`. Lee las páginas públicas con `lib/goodreads.js`, que viene de pablocarvallo/lecturas | Dispositivo |
+| `DELETE /api/datos?archivo=regalos/fotos/<id>.json` | Borrar una foto de Regalos (solo esas fotos se pueden borrar) | Dispositivo |
+| `GET /api/vista-previa?url=…` | Regalos: nombre, tienda, precio en pesos y foto (data URL) de un producto a partir de su link. Lee las etiquetas Open Graph y los datos de producto (JSON-LD); solo sitios públicos por http o https, revisando cada redirección. Si la tienda no deja leer la página responde 502 y la app pide la foto a mano | Dispositivo |
+| `GET /api/compartir?t=…` | Lista de deseos «Yo» de Regalos, de solo lectura, para `regalos/lista.html`: solo las ideas de «Yo» aún no recibidas, sin notas. Con `&foto=<id de la idea>`, su foto. El enlace (`t`) es la llave: se crea, cambia o desactiva en Regalos → Ajustes y vive en `compartir` de `regalos.json` | El enlace |
 | `/emparejar.html` | Página para canjear el código | — |
 
 La llave va en el encabezado `Authorization: Bearer <llave>`. Archivos permitidos: `cuentas`, `pagos`, `creditos`,
-`gastos-medicos`, `mesadas`, `ciclos`, `rutinas`, `maletas`, `cartelera`, `resumen` y `salud` (`.json`), y
-`movimientos/AAAA-MM.json`. `resumen.json` y `salud.json` solo se leen: los calculan las tareas de `datos`.
+`gastos-medicos`, `mesadas`, `ciclos`, `rutinas`, `maletas`, `cartelera`, `regalos`, `resumen` y `salud` (`.json`),
+`movimientos/AAAA-MM.json` y las fotos de Regalos, `regalos/fotos/<id>.json` (`{ tipo, datos }` en base64, hasta 600 KB;
+se crean sin sha y no se cambian). `resumen.json` y `salud.json` solo se leen: los calculan las tareas de `datos`.
 
 ## Configuración en Vercel
 

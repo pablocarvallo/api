@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/lecturas.js": { "maxDuration": 30 }
+    "api/lecturas.js": { "maxDuration": 30 },
+    "api/vista-previa.js": { "maxDuration": 30 }
   }
 }
