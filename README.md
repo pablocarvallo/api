@@ -9,7 +9,7 @@ llave, que se puede revocar sin tocar nada más. Los datos viven en el repositor
 | Ruta | Para qué | Llave |
 | --- | --- | --- |
 | `GET /api/estado` | Revisar que la función está publicada y tiene el token | Ninguna |
-| `POST /api/aviso` | Atajos entrega un correo de aviso: `{ "fuente": "bancochile" \| "copec", "asunto": "…", "texto": "…" }`. Queda en `avisos/AAAA-MM/<huella>.json`; si ese correo ya llegó, responde 200 con `repetido` | Atajos |
+| `POST /api/aviso` | Atajos entrega un correo de aviso: `{ "fuente": "bancochile" \| "copec", "asunto": "…", "texto": "…" }`. Queda en `avisos/AAAA-MM/<huella>.json`; si ese correo ya llegó, responde 200 con `repetido`. Finanzas envía por aquí el texto que se pega en FAN, Master o Copec («Pegar aviso», con `asunto` vacío) | Atajos o dispositivo |
 | `GET /api/datos?archivo=…` | Leer un archivo de datos: `{ contenido, sha }` | Dispositivo |
 | `GET /api/datos?carpeta=movimientos` | Meses con movimientos | Dispositivo |
 | `PUT /api/datos?archivo=…` | Guardar `{ contenido, sha, mensaje }`; responde 409 si otro dispositivo lo cambió antes | Dispositivo |
