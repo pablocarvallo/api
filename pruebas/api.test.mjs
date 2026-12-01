@@ -111,6 +111,17 @@ test('Atajos puede enviar el aviso como texto simple', async () => {
   assert.equal(archivos['avisos/' + r.cuerpo.aviso + '.json'].fuente, '');
 });
 
+test('Desde Finanzas se puede pegar un aviso: queda igual que el de Atajos, con el nombre del dispositivo', async () => {
+  const correo = { fuente: 'bancochile', asunto: '', texto: 'Te informamos que se ha realizado una compra por $15.990 con cargo a Cuenta ****4018 en FARMACIA el 23/11/2026 20:15.' };
+  const r = await llamar(aviso, { method: 'POST', llave: 'llave-iphone', body: correo });
+  assert.equal(r.status, 201);
+  const a = archivos['avisos/' + r.cuerpo.aviso + '.json'];
+  assert.deepEqual([a.fuente, a.asunto, a.texto, a.enviado_por], ['bancochile', '', correo.texto, 'iPhone']);
+  // El mismo texto pegado dos veces se guarda una vez
+  const r2 = await llamar(aviso, { method: 'POST', llave: 'llave-iphone', body: correo });
+  assert.deepEqual([r2.status, r2.cuerpo.repetido, avisosGuardados().length], [200, true, 1]);
+});
+
 test('Los avisos no se pueden leer ni escribir desde las apps', async () => {
   assert.equal((await llamar(datos, { method: 'PUT', llave: 'llave-iphone', query: { archivo: 'avisos/2026-11/abc.json' }, body: { contenido: {} } })).status, 400);
 });

@@ -3,7 +3,8 @@
 //
 // El archivo se llama con la huella del correo (asunto y texto). Las automatizaciones del banco y de Copec se activan
 // con el mismo correo, así que cada correo llega dos veces: la segunda se reconoce y no se guarda (responde 200 con
-// «repetido»). No se usan issues para que GitHub no mande un correo por cada aviso.
+// «repetido»). No se usan issues para que GitHub no mande un correo por cada aviso. También entra con la llave de un
+// dispositivo: Finanzas envía por aquí el texto que se pega en FAN, Master o Copec («Pegar aviso»).
 import { createHash } from 'node:crypto';
 import { preparar, responder, cuerpo, manejar, error } from '../lib/http.js';
 import { autorizar } from '../lib/llaves.js';
