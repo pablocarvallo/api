@@ -22,6 +22,9 @@ llave, que se puede revocar sin tocar nada más. Los datos viven en el repositor
 | `PUT /api/regalos?archivo=mios\|comun` | Guardar `{ contenido, sha, mensaje }` del archivo propio o del común; 409 si cambió entretanto | Link de Regalos o dispositivo |
 | `GET/PUT/DELETE /api/regalos?foto=<id>` | Fotos en `regalos/fotos/<persona>/<id>.json`: se ven las propias y las de las listas de deseos (`&autor=<persona>`); se crean una vez y solo las borra su dueño | Link de Regalos o dispositivo |
 | `GET /api/regalos?enlaces=1`, `POST /api/regalos?enlace=<persona>` | Links personales de Regalos: verlos o crear uno nuevo (el anterior deja de valer). La llave queda en `dispositivos.json` (tipo `regalos`, con su persona) y el link en `regalos/enlaces.json` | Dispositivo (Pablo) |
+| `GET /api/calendario?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` | App Calendario: eventos del calendario Casa por día, con hora en la zona de Chile: `{ conectado, nombre, leido, eventos: [{ fecha, hora, fin, todoElDia, titulo, lugar }] }`. Lee el calendario publicado (iCloud, Google u Outlook) cuyo link está en `calendario.json` de datos; despliega repeticiones, fechas quitadas y cambios de una sola fecha. Copia de 5 minutos (`&nuevo=1` lee de nuevo); rango de hasta 1.200 días | Dispositivo |
+| `PUT /api/calendario` con `{ url }` | Conectar el calendario Casa: revisa que el link (`webcal://…icloud.com/published/…`) entregue un calendario y lo guarda en `calendario.json`. El link no se devuelve nunca | Dispositivo |
+| `DELETE /api/calendario` | Desconectar: borra `calendario.json` | Dispositivo |
 | `/emparejar.html` | Página para canjear el código | — |
 
 La llave va en el encabezado `Authorization: Bearer <llave>`. Archivos permitidos: `cuentas`, `pagos`, `creditos`,
