@@ -1,6 +1,6 @@
 // /api/push · GET: la clave pública VAPID (para suscribirse). POST { suscripcion, app }: guarda una suscripción de
 // notificaciones del dispositivo en suscripciones.json de datos. DELETE { endpoint, app }: la quita.
-// Una suscripción por dispositivo y app: si se vuelve a suscribir, reemplaza la anterior.
+// Una suscripción por dispositivo y app (finanzas o casa): si se vuelve a suscribir, reemplaza la anterior.
 import { createHash } from 'node:crypto';
 import { preparar, responder, cuerpo, manejar, error } from '../lib/http.js';
 import { autorizar } from '../lib/llaves.js';
@@ -8,7 +8,7 @@ import { leerArchivo, escribirArchivo } from '../lib/github.js';
 import { suscripcionValida } from '../lib/push.js';
 
 const ARCHIVO = 'suscripciones.json';
-const APPS = ['finanzas'];
+const APPS = ['finanzas', 'casa'];
 const huella = (texto) => createHash('sha256').update(String(texto)).digest('hex').slice(0, 24);
 
 // Deja la lista sin las suscripciones de esta llave y app, y agrega la nueva (si se da)
