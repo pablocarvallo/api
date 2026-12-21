@@ -30,3 +30,12 @@ test('quitar borra solo la suscripción indicada de esa llave', () => {
   assert.equal(lista.length, 1);
   assert.equal(lista[0].llave, 'b2');
 });
+
+test('Casa y Finanzas tienen suscripciones separadas en el mismo dispositivo', () => {
+  let lista = actualizarSuscripciones([], llave, 'finanzas', sus('https://web.push.apple.com/1'));
+  lista = actualizarSuscripciones(lista, llave, 'casa', sus('https://web.push.apple.com/2'));
+  assert.equal(lista.length, 2);
+  lista = quitarSuscripcion(lista, llave, 'casa', 'https://web.push.apple.com/2');
+  assert.equal(lista.length, 1);
+  assert.equal(lista[0].app, 'finanzas');
+});
