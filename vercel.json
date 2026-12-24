@@ -3,5 +3,11 @@
     "api/lecturas.js": { "maxDuration": 30 },
     "api/vista-previa.js": { "maxDuration": 30 },
     "api/calendario.js": { "maxDuration": 30 }
-  }
+  },
+  "crons": [
+    { "path": "/api/cron", "schedule": "0 12 * * *" },
+    { "path": "/api/cron", "schedule": "0 13 * * *" },
+    { "path": "/api/cron", "schedule": "0 15 * * *" },
+    { "path": "/api/cron", "schedule": "0 16 * * *" }
+  ]
 }

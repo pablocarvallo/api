@@ -25,6 +25,7 @@ llave, que se puede revocar sin tocar nada más. Los datos viven en el repositor
 | `GET /api/calendario?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` | App Calendario: eventos del calendario Casa por día, con hora en la zona de Chile: `{ conectado, nombre, leido, eventos: [{ fecha, hora, fin, todoElDia, titulo, lugar }] }`. Lee el calendario publicado (iCloud, Google u Outlook) cuyo link está en `calendario.json` de datos; despliega repeticiones, fechas quitadas y cambios de una sola fecha. Copia de 5 minutos (`&nuevo=1` lee de nuevo); rango de hasta 1.200 días | Dispositivo |
 | `PUT /api/calendario` con `{ url }` | Conectar el calendario Casa: revisa que el link (`webcal://…icloud.com/published/…`) entregue un calendario y lo guarda en `calendario.json`. El link no se devuelve nunca | Dispositivo |
 | `DELETE /api/calendario` | Desconectar: borra `calendario.json` | Dispositivo |
+| `GET /api/cron` | Lo llama Vercel Cron: a las 9 y a las 12 de Chile pide a `datos` que envíe el aviso de Casa (una vez por día y aviso) | Ninguna |
 | `/emparejar.html` | Página para canjear el código | — |
 
 La llave va en el encabezado `Authorization: Bearer <llave>`. Archivos permitidos: `cuentas`, `pagos`, `creditos`,
